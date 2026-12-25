@@ -12,12 +12,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: supercharge/mongodb-github-action@1.12.0
-        with:
-          mongodb-version: '7.0'
+      - name: Start MongoDB
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7
+          for i in $(seq 1 30); do
+            if docker exec mongo mongosh --quiet --eval "db.runCommand({ ping: 1 })" >/dev/null 2>&1; then
+              echo "MongoDB ready"
+              break
+            fi
+            sleep 1
+          done
       - working-directory: server
         run: npm ci
       - working-directory: server
         env:
-          TEST_MONGO_URI: mongodb://127.0.0.1:27017/assignment_manager_test
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/assignment_manager_test?directConnection=true
         run: npm test -- --testTimeout=20000
