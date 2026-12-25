@@ -24,6 +24,11 @@ jobs:
           done
       - working-directory: server
         run: npm ci
+      - name: Probe Mongoose connection in Node
+        working-directory: server
+        env:
+          TEST_MONGO_URI: mongodb://127.0.0.1:27017/assignment_manager_test?directConnection=true
+        run: node -e "const m=require('mongoose'); m.connect(process.env.TEST_MONGO_URI,{serverSelectionTimeoutMS:5000}).then(()=>{console.log('NODE_MONGO_OK');return m.disconnect()}).catch(e=>{console.error(e);process.exit(1)})"
       - working-directory: server
         env:
           TEST_MONGO_URI: mongodb://127.0.0.1:27017/assignment_manager_test?directConnection=true
