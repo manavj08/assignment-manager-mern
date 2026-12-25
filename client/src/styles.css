@@ -1,0 +1,11 @@
+body { min-height: 100vh; }
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 2000; }
+.skip-link:focus { left: 8px; top: 8px; }
+.stat-card { border-left: 4px solid var(--bs-primary); }
+.stat-card.warn { border-left-color: var(--bs-warning); }
+.stat-card.ok { border-left-color: var(--bs-success); }
+.stat-card.bad { border-left-color: var(--bs-danger); }
+.stat-number { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.pre-wrap { white-space: pre-wrap; word-break: break-word; }
+.auth-wrap { max-width: 440px; }
+.notif-unread { border-left: 4px solid var(--bs-primary); }
